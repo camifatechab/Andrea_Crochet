@@ -1,0 +1,223 @@
+---
+import Layout from '../layouts/Layout.astro';
+import SiteNav from '../components/SiteNav.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import { waLink } from '../lib/site';
+
+const waMedida = waLink('¡Hola, Andrea! Quiero tejer una pieza a mi medida 🧶');
+---
+
+<Layout
+  title="Historia — Madeja · Tejer es calma"
+  description="Madeja nace de un hábito que empezó como refugio: tejer, vuelta tras vuelta. Bolsos y carteras de crochet con hilo trapillo 100% algodón de Arte con Propósito."
+>
+  <div class="pagina">
+    <SiteNav active="historia" />
+
+    <!-- hero -->
+    <header class="cabecera">
+      <p class="label">Historia</p>
+      <h1 class="cabecera__titulo">
+        Un espacio de desconexión<br />
+        <i>que se vuelve algo que podés <span class="cabecera__acento">vestir</span></i>
+      </h1>
+    </header>
+
+    <!-- foto + relato -->
+    <section class="relato">
+      <div class="ph relato__foto" role="img" aria-label="Foto pendiente: Andrea tejiendo, manos e hilo en primer plano">
+        <span class="ph__tag">foto · Andrea tejiendo<br />manos y hilo en primer plano</span>
+      </div>
+      <div class="relato__texto">
+        <div class="caveat relato__frase">tejer es calma</div>
+        <p>
+          Hola, soy <b>Andrea Fatecha</b> — la que teje del otro lado. Madeja nace de un hábito que empezó como
+          refugio: sentarme a tejer, vuelta tras vuelta, hasta que el día se acomoda. Con el tiempo, ese espacio de
+          desconexión se volvió bolsos y carteras que hoy viajan por todo el país.
+        </p>
+        <p>
+          Cada pieza se teje a mano y a pedido — sin apuro, sin stock acumulado. Por eso ninguna sale exactamente igual
+          a otra, y por eso también podés pedir la tuya en el color que quieras.
+        </p>
+      </div>
+    </section>
+
+    <!-- banda material -->
+    <section class="material" aria-labelledby="el-material">
+      <div class="material__inner">
+        <p class="label">El material</p>
+        <h2 class="material__titulo" id="el-material">
+          Hilo trapillo 100% algodón,<br />de Arte con Propósito
+        </h2>
+        <p class="material__texto">
+          Todo el hilo que uso viene de <b>Arte con Propósito</b>, un emprendimiento paraguayo que recupera excedentes
+          textiles y los convierte en trapillo de algodón. Piezas firmes, con cuerpo, y de bajo impacto ambiental.
+        </p>
+        <div class="material__sellos" aria-hidden="true">
+          <div class="sello">a<br />mano</div>
+          <div class="sello">100%<br />algodón</div>
+          <div class="sello">bajo<br />impacto</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- cta -->
+    <section class="cta">
+      <h2 class="cta__titulo"><i>¿Tejemos la tuya?</i></h2>
+      <div class="cta__botones">
+        <a href="/coleccion" class="btn btn--primary">Ver colección</a>
+        <a href={waMedida} target="_blank" rel="noopener" class="btn btn--ghost">Escribime por WhatsApp</a>
+      </div>
+    </section>
+
+    <SiteFooter />
+  </div>
+</Layout>
+
+<style>
+  .pagina {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .cabecera {
+    text-align: center;
+    padding: clamp(36px, 8vh, 88px) 24px 0;
+  }
+
+  .cabecera .label { margin-bottom: 20px; }
+
+  .cabecera__titulo {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: clamp(30px, 5.5vw, 68px);
+    line-height: 1.06;
+    color: var(--tinta);
+    margin: 0;
+  }
+
+  .cabecera__titulo i { font-weight: 500; }
+
+  .cabecera__acento { color: var(--acento); }
+
+  /* ===== relato ===== */
+  .relato {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: clamp(28px, 4.5vw, 72px);
+    align-items: center;
+    padding: clamp(34px, 7vh, 76px) var(--pad-x);
+    max-width: 1120px;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  .relato__foto { aspect-ratio: 4 / 5; }
+
+  .relato__frase { font-size: clamp(26px, 4vw, 40px); }
+
+  .relato__texto p {
+    font-size: 15px;
+    font-weight: 300;
+    line-height: 1.85;
+    color: var(--texto);
+    max-width: 52ch;
+    margin: 16px 0 0;
+  }
+
+  .relato__texto p:first-of-type { margin-top: 20px; }
+
+  .relato__texto b { font-weight: 500; }
+
+  /* ===== material ===== */
+  .material {
+    background: var(--banda);
+    border-top: 1px solid rgba(0, 0, 0, 0.06);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+    padding: clamp(34px, 7vh, 76px) var(--pad-x);
+  }
+
+  .material__inner {
+    max-width: 860px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .material .label { margin-bottom: 18px; }
+
+  .material__titulo {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: clamp(24px, 3.6vw, 40px);
+    line-height: 1.15;
+    color: var(--tinta);
+    margin: 0;
+  }
+
+  .material__texto {
+    font-size: 14.5px;
+    font-weight: 300;
+    line-height: 1.8;
+    color: var(--texto);
+    max-width: 56ch;
+    margin: 18px auto 0;
+  }
+
+  .material__texto b { font-weight: 500; }
+
+  .material__sellos {
+    display: flex;
+    gap: 32px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 34px;
+  }
+
+  .sello {
+    width: 96px;
+    height: 96px;
+    border: 1px solid rgba(0, 0, 0, 0.28);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font: 500 9px/1.6 var(--sans);
+    letter-spacing: 2.2px;
+    text-transform: uppercase;
+    color: var(--gris-medio);
+  }
+
+  /* ===== cta ===== */
+  .cta {
+    text-align: center;
+    padding: clamp(36px, 8vh, 80px) 24px;
+    flex: 1;
+  }
+
+  .cta__titulo {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: clamp(26px, 3.4vw, 38px);
+    line-height: 1.1;
+    color: var(--tinta);
+    margin: 0;
+  }
+
+  .cta__botones {
+    display: flex;
+    gap: 14px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 28px;
+  }
+
+  @media (max-width: 479px) {
+    .cta__botones {
+      flex-direction: column;
+      padding: 0 14px;
+    }
+    .cta__botones .btn { width: 100%; }
+  }
+</style>

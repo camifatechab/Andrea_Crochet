@@ -1,0 +1,334 @@
+---
+import Layout from '../layouts/Layout.astro';
+import SiteNav from '../components/SiteNav.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import ProductCard from '../components/ProductCard.astro';
+import productsData from '../data/products.json';
+import { waLink, type Producto } from '../lib/site';
+
+const productos = productsData as Producto[];
+
+const COLORES = [
+  { nombre: 'Verde salvia', hex: '#6f8a6a' },
+  { nombre: 'Azul jean', hex: '#5b7a99' },
+  { nombre: 'Arena', hex: '#c9bfa6' },
+  { nombre: 'Salvia claro', hex: '#cfd6c9' },
+];
+
+const waVacio = waLink('¡Hola! Busco un modelo que no encuentro en la tienda 🧶');
+---
+
+<Layout
+  title="La colección — Madeja · Bolsos y carteras de crochet"
+  description="Bolsos y carteras tejidos a mano en Paraguay. Cada modelo, en sus colores disponibles — y si lo querés en otro, lo tejemos para vos."
+>
+  <div class="pagina">
+    <SiteNav active="coleccion" />
+
+    <header class="cabecera">
+      <p class="label">Hecho con tiempo</p>
+      <h1 class="cabecera__titulo">La colección</h1>
+      <p class="cabecera__bajada">
+        Bolsos y carteras tejidos a mano. Cada modelo, en sus colores disponibles — y si lo querés en otro, lo tejemos
+        para vos.
+      </p>
+    </header>
+
+    <!-- filtros -->
+    <div class="filtros wrap">
+      <div class="filtros__chips" role="group" aria-label="Filtrar por familia">
+        <button type="button" class="chip" data-chip="todos" aria-pressed="true">Todos</button>
+        <button type="button" class="chip" data-chip="bolso" aria-pressed="false">Bolsos</button>
+        <button type="button" class="chip" data-chip="cartera" aria-pressed="false">Carteras</button>
+      </div>
+      <div class="filtros__der">
+        <div class="filtros__color" role="group" aria-label="Filtrar por color">
+          <span class="label label--sm">Color</span>
+          <div class="filtros__swatches">
+            {COLORES.map((c) => (
+              <button
+                type="button"
+                class="swatch-btn"
+                style={`background:${c.hex}`}
+                title={c.nombre}
+                aria-label={c.nombre}
+                aria-pressed="false"
+                data-color={c.hex}
+              ></button>
+            ))}
+          </div>
+        </div>
+        <input
+          type="search"
+          id="buscar"
+          class="filtros__buscar"
+          placeholder="buscar…"
+          aria-label="Buscar en la colección"
+        />
+      </div>
+    </div>
+    <div class="contador wrap">
+      <div class="hairline contador__linea"></div>
+      <span class="contador__n" data-contador aria-live="polite">{String(productos.length).padStart(2, '0')} piezas</span>
+    </div>
+
+    <!-- grilla -->
+    <section class="grilla-seccion wrap">
+      <div class="grilla" data-grilla>
+        {productos.map((p) => <ProductCard producto={p} />)}
+      </div>
+      <div class="vacio" data-vacio hidden>
+        <div class="caveat vacio__frase">nada por acá…</div>
+        <p>
+          Probá con otra búsqueda, o
+          <a href={waVacio} target="_blank" rel="noopener">pedinos ese modelo por WhatsApp</a>.
+        </p>
+      </div>
+    </section>
+
+    <SiteFooter />
+  </div>
+</Layout>
+
+<style>
+  .pagina {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .cabecera {
+    text-align: center;
+    padding: clamp(30px, 7vh, 72px) 24px 0;
+  }
+
+  .cabecera .label { margin-bottom: 18px; }
+
+  .cabecera__titulo {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: clamp(32px, 5vw, 60px);
+    line-height: 1.05;
+    color: var(--tinta);
+    margin: 0;
+  }
+
+  .cabecera__bajada {
+    font-size: 15px;
+    font-weight: 300;
+    line-height: 1.7;
+    color: var(--texto);
+    max-width: 46ch;
+    margin: 16px auto 0;
+  }
+
+  /* ===== filtros ===== */
+  .filtros {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    flex-wrap: wrap;
+    padding-block: clamp(26px, 5vh, 48px) 26px;
+  }
+
+  .filtros__chips {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .chip {
+    font: 500 10px/1 var(--sans);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 13px 20px;
+    min-height: 44px;
+    background: transparent;
+    color: var(--tinta);
+    border: 1px solid rgba(0, 0, 0, 0.3);
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s, border-color 0.15s;
+  }
+
+  .chip[aria-pressed='true'] {
+    background: var(--tinta);
+    color: #fff;
+    border-color: var(--tinta);
+  }
+
+  .filtros__der {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    flex-wrap: wrap;
+  }
+
+  .filtros__color {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .filtros__swatches {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .filtros__buscar {
+    font: 400 12px var(--sans);
+    letter-spacing: 0.5px;
+    color: var(--tinta);
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.25);
+    padding: 8px 2px;
+    width: 150px;
+    outline: none;
+    border-radius: 0;
+  }
+
+  .filtros__buscar::placeholder { color: var(--gris-claro); }
+
+  .filtros__buscar:focus { border-bottom-color: var(--tinta); }
+
+  /* ===== contador ===== */
+  .contador {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 22px;
+  }
+
+  .contador__linea { flex: 1; }
+
+  .contador__n {
+    font: 500 10px/1 ui-monospace, Menlo, monospace;
+    letter-spacing: 1.5px;
+    color: var(--gris-claro);
+    flex: none;
+  }
+
+  /* ===== grilla ===== */
+  .grilla-seccion {
+    padding-block: 6px clamp(38px, 8vh, 84px);
+    flex: 1;
+  }
+
+  .grilla {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: clamp(20px, 3vw, 40px) clamp(18px, 2.5vw, 32px);
+  }
+
+  @media (max-width: 767px) {
+    .grilla {
+      grid-template-columns: 1fr 1fr;
+      gap: 16px 14px;
+    }
+  }
+
+  .vacio {
+    text-align: center;
+    padding: 70px 20px;
+  }
+
+  .vacio__frase { font-size: 30px; }
+
+  .vacio p {
+    font-size: 13.5px;
+    color: var(--gris);
+    margin: 10px 0 0;
+  }
+
+  .vacio a {
+    color: inherit;
+    text-decoration: underline;
+  }
+
+  .vacio a:hover { color: var(--tinta); }
+</style>
+
+<script>
+  // Filtros de la tienda: familia + color + búsqueda, con estado en la URL.
+  const grilla = document.querySelector<HTMLElement>('[data-grilla]')!;
+  const cards = Array.from(grilla.querySelectorAll<HTMLElement>('[data-producto]'));
+  const chips = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-chip]'));
+  const swatches = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-color]'));
+  const buscar = document.getElementById('buscar') as HTMLInputElement;
+  const contador = document.querySelector<HTMLElement>('[data-contador]')!;
+  const vacio = document.querySelector<HTMLElement>('[data-vacio]')!;
+
+  const norm = (s: string) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); // quita tildes
+
+  let familia = 'todos';
+  let color: string | null = null;
+
+  function aplicar(actualizarUrl = true) {
+    const q = norm(buscar.value.trim());
+    let visibles = 0;
+    for (const card of cards) {
+      const okFamilia = familia === 'todos' || card.dataset.familia === familia;
+      const okColor = !color || (card.dataset.colores ?? '').split(',').includes(color);
+      const okQ = !q || norm(card.dataset.nombre ?? '').includes(q);
+      const visible = okFamilia && okColor && okQ;
+      card.style.display = visible ? '' : 'none';
+      if (visible) visibles++;
+    }
+    contador.textContent =
+      String(visibles).padStart(2, '0') + (visibles === 1 ? ' pieza' : ' piezas');
+    vacio.hidden = visibles > 0;
+    grilla.style.display = visibles > 0 ? '' : 'none';
+
+    if (actualizarUrl) {
+      const params = new URLSearchParams();
+      if (familia !== 'todos') params.set('familia', familia);
+      if (color) params.set('color', color.replace('#', ''));
+      if (buscar.value.trim()) params.set('q', buscar.value.trim());
+      const qs = params.toString();
+      history.replaceState(null, '', qs ? `?${qs}` : location.pathname);
+    }
+  }
+
+  chips.forEach((chip) => {
+    chip.addEventListener('click', () => {
+      familia = chip.dataset.chip ?? 'todos';
+      chips.forEach((c) => c.setAttribute('aria-pressed', String(c === chip)));
+      aplicar();
+    });
+  });
+
+  swatches.forEach((sw) => {
+    sw.addEventListener('click', () => {
+      const hex = sw.dataset.color ?? null;
+      color = color === hex ? null : hex;
+      swatches.forEach((s) => s.setAttribute('aria-pressed', String(s.dataset.color === color)));
+      aplicar();
+    });
+  });
+
+  buscar.addEventListener('input', () => aplicar());
+
+  // estado inicial desde la URL
+  const params = new URLSearchParams(location.search);
+  const f = params.get('familia');
+  if (f && chips.some((c) => c.dataset.chip === f)) {
+    familia = f;
+    chips.forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.chip === f)));
+  }
+  const c0 = params.get('color');
+  if (c0) {
+    const hex = '#' + c0;
+    if (swatches.some((s) => s.dataset.color === hex)) {
+      color = hex;
+      swatches.forEach((s) => s.setAttribute('aria-pressed', String(s.dataset.color === hex)));
+    }
+  }
+  const q0 = params.get('q');
+  if (q0) buscar.value = q0;
+  aplicar(false);
+
+  // el link "Buscar" del nav llega con #buscar
+  if (location.hash === '#buscar') buscar.focus();
+</script>

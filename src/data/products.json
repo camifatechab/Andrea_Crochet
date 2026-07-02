@@ -1,0 +1,118 @@
+[
+  {
+    "slug": "cartera-luna",
+    "nombre": "Cartera Luna",
+    "familia": "cartera",
+    "precio_gs": null,
+    "descripcion": "Tejida a mano con hilo trapillo 100% algodón de Arte con Propósito. Firme, con cuerpo y textura visible — cada vuelta, un detalle.",
+    "medidas": "22 × 14 × 6 cm",
+    "material": "Hilo trapillo 100% algodón — Arte con Propósito",
+    "variantes": [
+      { "color": "Verde salvia", "hex": "#6f8a6a", "fotos": [], "disponible": true },
+      { "color": "Azul jean", "hex": "#5b7a99", "fotos": [], "disponible": true },
+      { "color": "Arena", "hex": "#c9bfa6", "fotos": [], "disponible": true },
+      { "color": "Salvia claro", "hex": "#cfd6c9", "fotos": [], "disponible": false },
+      { "color": "Crudo", "hex": "#e6dfd0", "fotos": [], "disponible": false }
+    ],
+    "a_pedido": true
+  },
+  {
+    "slug": "bolso-sol",
+    "nombre": "Bolso Sol",
+    "familia": "bolso",
+    "precio_gs": null,
+    "descripcion": "Un bolso amplio para el día a día, tejido a mano con hilo trapillo 100% algodón de Arte con Propósito. Liviano de llevar, firme para cargar.",
+    "medidas": "34 × 28 × 10 cm",
+    "material": "Hilo trapillo 100% algodón — Arte con Propósito",
+    "variantes": [
+      { "color": "Azul jean", "hex": "#5b7a99", "fotos": [], "disponible": true },
+      { "color": "Salvia claro", "hex": "#cfd6c9", "fotos": [], "disponible": true },
+      { "color": "Crudo", "hex": "#e6dfd0", "fotos": [], "disponible": false }
+    ],
+    "a_pedido": true
+  },
+  {
+    "slug": "bolso-rio",
+    "nombre": "Bolso Río",
+    "familia": "bolso",
+    "precio_gs": null,
+    "descripcion": "De punto cerrado y caída suave, tejido a mano con hilo trapillo 100% algodón de Arte con Propósito. Para los días que fluyen.",
+    "medidas": "30 × 26 × 8 cm",
+    "material": "Hilo trapillo 100% algodón — Arte con Propósito",
+    "variantes": [
+      { "color": "Verde salvia", "hex": "#6f8a6a", "fotos": [], "disponible": true },
+      { "color": "Arena", "hex": "#c9bfa6", "fotos": [], "disponible": true }
+    ],
+    "a_pedido": true
+  },
+  {
+    "slug": "cartera-mini",
+    "nombre": "Cartera Mini",
+    "familia": "cartera",
+    "precio_gs": null,
+    "descripcion": "Chiquita y justa: lo esencial, bien guardado. Tejida a mano con hilo trapillo 100% algodón de Arte con Propósito.",
+    "medidas": "18 × 12 × 5 cm",
+    "material": "Hilo trapillo 100% algodón — Arte con Propósito",
+    "variantes": [
+      { "color": "Arena", "hex": "#c9bfa6", "fotos": [], "disponible": true },
+      { "color": "Verde salvia", "hex": "#6f8a6a", "fotos": [], "disponible": true }
+    ],
+    "a_pedido": true
+  },
+  {
+    "slug": "bolso-red",
+    "nombre": "Bolso Red",
+    "familia": "bolso",
+    "precio_gs": null,
+    "descripcion": "De malla abierta, para la feria o la playa. Tejido a mano con hilo trapillo 100% algodón de Arte con Propósito.",
+    "medidas": "36 × 30 × 6 cm",
+    "material": "Hilo trapillo 100% algodón — Arte con Propósito",
+    "variantes": [
+      { "color": "Salvia claro", "hex": "#cfd6c9", "fotos": [], "disponible": true },
+      { "color": "Azul jean", "hex": "#5b7a99", "fotos": [], "disponible": true },
+      { "color": "Arena", "hex": "#c9bfa6", "fotos": [], "disponible": true }
+    ],
+    "a_pedido": true
+  },
+  {
+    "slug": "cartera-ojo",
+    "nombre": "Cartera Ojo",
+    "familia": "cartera",
+    "precio_gs": null,
+    "descripcion": "De punto calado que deja ver el forro. Tejida a mano con hilo trapillo 100% algodón de Arte con Propósito.",
+    "medidas": "24 × 16 × 6 cm",
+    "material": "Hilo trapillo 100% algodón — Arte con Propósito",
+    "variantes": [
+      { "color": "Azul jean", "hex": "#5b7a99", "fotos": [], "disponible": true }
+    ],
+    "a_pedido": true
+  },
+  {
+    "slug": "bolso-playa",
+    "nombre": "Bolso Playa",
+    "familia": "bolso",
+    "precio_gs": null,
+    "descripcion": "Grande, con asas cómodas al hombro. Tejido a mano con hilo trapillo 100% algodón de Arte con Propósito.",
+    "medidas": "40 × 32 × 12 cm",
+    "material": "Hilo trapillo 100% algodón — Arte con Propósito",
+    "variantes": [
+      { "color": "Arena", "hex": "#c9bfa6", "fotos": [], "disponible": true },
+      { "color": "Salvia claro", "hex": "#cfd6c9", "fotos": [], "disponible": true }
+    ],
+    "a_pedido": true
+  },
+  {
+    "slug": "cartera-yvoty",
+    "nombre": "Cartera Yvoty",
+    "familia": "cartera",
+    "precio_gs": null,
+    "descripcion": "Yvoty — flor, en guaraní. Con un detalle tejido en relieve. Tejida a mano con hilo trapillo 100% algodón de Arte con Propósito.",
+    "medidas": "22 × 15 × 6 cm",
+    "material": "Hilo trapillo 100% algodón — Arte con Propósito",
+    "variantes": [
+      { "color": "Verde salvia", "hex": "#6f8a6a", "fotos": [], "disponible": true },
+      { "color": "Azul jean", "hex": "#5b7a99", "fotos": [], "disponible": true }
+    ],
+    "a_pedido": true
+  }
+]

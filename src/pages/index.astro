@@ -1,0 +1,274 @@
+---
+import Layout from '../layouts/Layout.astro';
+import SiteNav from '../components/SiteNav.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import ProductCard from '../components/ProductCard.astro';
+import productsData from '../data/products.json';
+import type { Producto } from '../lib/site';
+
+const productos = productsData as Producto[];
+const destacados = productos.slice(0, 3);
+const total = String(productos.length).padStart(2, '0');
+---
+
+<Layout
+  title="Madeja — Tejido a mano, con mborayhu · Crochet Paraguay"
+  description="Bolsos y carteras de crochet tejidos a mano en Paraguay con hilo trapillo 100% algodón. Cada vuelta, un detalle. Pedidos por WhatsApp."
+>
+  <div class="pagina">
+    <div class="aviso" role="note">Envíos a todo el país &nbsp;·&nbsp; Pedidos personalizados por WhatsApp</div>
+
+    <SiteNav />
+
+    <div class="aviso-movil" role="note">Envíos a todo el país · Tejido a pedido</div>
+
+    <!-- hero -->
+    <header class="hero">
+      <p class="label">Crochet hecho a mano · Paraguay</p>
+      <h1 class="hero__titulo">
+        Tejido a mano,<br />
+        <i>con <span class="hero__mborayhu">mborayhu</span></i><span class="hero__asterisco" aria-hidden="true">*</span>
+      </h1>
+      <p class="hero__bajada">Tejo accesorios de crochet para complementar tus looks, con calma y bajo impacto.</p>
+      <div class="hero__ctas">
+        <a href="/coleccion" class="btn btn--primary">Ver colección</a>
+        <a href="/personalizados" class="btn btn--ghost">Personalizar</a>
+      </div>
+      <p class="hero__nota label label--sm">*mborayhu · amor, cariño en guaraní</p>
+    </header>
+
+    <!-- foto editorial full-width -->
+    <div class="ph editorial" role="img" aria-label="Foto pendiente: bodegón de bolsos y carteras de crochet con luz natural y textura visible">
+      <span class="ph__tag">foto editorial · bodegón de piezas<br />luz natural · textura visible</span>
+    </div>
+
+    <!-- hecho con tiempo -->
+    <section class="coleccion wrap" aria-labelledby="hecho-con-tiempo">
+      <div class="coleccion__cabecera">
+        <h2 class="coleccion__titulo" id="hecho-con-tiempo">Hecho con tiempo</h2>
+        <span class="coleccion__contador">01 / {total}</span>
+      </div>
+      <div class="coleccion__grilla">
+        {destacados.map((p) => <ProductCard producto={p} />)}
+      </div>
+      <div class="coleccion__ver-toda">
+        <a href="/coleccion" class="link-caps">Ver toda la colección →</a>
+      </div>
+    </section>
+
+    <!-- banda artesanal -->
+    <section class="craft" aria-label="Sobre el material">
+      <div class="craft__inner">
+        <div class="craft__sello" aria-hidden="true">a<br />mano</div>
+        <div class="craft__texto">
+          <div class="caveat craft__frase">tejer es calma</div>
+          <p>
+            Un espacio de desconexión que se vuelve algo que podés vestir. Cada pieza está tejida con hilo trapillo
+            100% algodón de <b>Arte con Propósito</b>, de bajo impacto ambiental.
+          </p>
+        </div>
+        <a href="/historia" class="link-caps craft__mas">Leer más →</a>
+      </div>
+    </section>
+
+    <SiteFooter variant="full" />
+  </div>
+</Layout>
+
+<style>
+  .pagina {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .aviso {
+    background: var(--tinta);
+    color: #d8d3c7;
+    text-align: center;
+    font: 500 9.5px/1 var(--sans);
+    letter-spacing: 2.2px;
+    text-transform: uppercase;
+    padding: 11px 16px;
+  }
+
+  .aviso-movil {
+    display: none;
+    background: var(--banda);
+    text-align: center;
+    font: 500 8.5px/1 var(--sans);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gris-medio);
+    padding: 9px 12px;
+  }
+
+  @media (max-width: 767px) {
+    .aviso { display: none; }
+    .aviso-movil { display: block; }
+  }
+
+  /* ===== hero ===== */
+  .hero {
+    text-align: center;
+    padding: clamp(38px, 9vh, 104px) 24px clamp(34px, 7vh, 80px);
+  }
+
+  .hero .label { margin-bottom: 26px; }
+
+  .hero__titulo {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: clamp(38px, 7.4vw, 96px);
+    line-height: 1.04;
+    color: var(--tinta);
+    margin: 0;
+  }
+
+  .hero__titulo i { font-weight: 500; }
+
+  .hero__mborayhu { color: var(--acento); }
+
+  .hero__asterisco {
+    font-size: 0.34em;
+    color: var(--acento);
+    vertical-align: top;
+  }
+
+  .hero__bajada {
+    font-size: 16.5px;
+    font-weight: 300;
+    line-height: 1.75;
+    color: var(--texto);
+    max-width: 44ch;
+    margin: 26px auto 0;
+  }
+
+  .hero__ctas {
+    display: flex;
+    gap: 14px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 36px;
+  }
+
+  .hero__nota {
+    color: var(--gris-claro);
+    margin-top: 34px;
+  }
+
+  @media (max-width: 479px) {
+    .hero__ctas {
+      flex-direction: column;
+      padding: 0 14px;
+    }
+    .hero__ctas .btn { width: 100%; }
+  }
+
+  /* ===== foto editorial ===== */
+  .editorial {
+    height: clamp(300px, 52vh, 560px);
+    border-inline: none;
+    border-top: 1px solid rgba(0, 0, 0, 0.08);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+    border-left: none;
+    border-right: none;
+  }
+
+  /* ===== hecho con tiempo ===== */
+  .coleccion { padding-block: clamp(38px, 8vh, 92px) clamp(38px, 8vh, 84px); }
+
+  .coleccion__cabecera {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+    margin-bottom: 34px;
+  }
+
+  .coleccion__titulo {
+    font: 500 11px/1 var(--sans);
+    letter-spacing: 2.8px;
+    text-transform: uppercase;
+    color: var(--tinta);
+    margin: 0;
+  }
+
+  .coleccion__contador {
+    font: 500 11px/1 ui-monospace, Menlo, monospace;
+    letter-spacing: 1.5px;
+    color: var(--gris-claro);
+  }
+
+  .coleccion__grilla {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: clamp(20px, 3vw, 40px);
+  }
+
+  @media (max-width: 767px) {
+    .coleccion__grilla {
+      grid-template-columns: 1fr 1fr;
+      gap: 16px 14px;
+    }
+  }
+
+  .coleccion__ver-toda {
+    display: flex;
+    justify-content: center;
+    margin-top: 44px;
+  }
+
+  /* ===== banda artesanal ===== */
+  .craft {
+    background: var(--banda);
+    border-top: 1px solid rgba(0, 0, 0, 0.06);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+    padding: clamp(34px, 7vh, 72px) var(--pad-x);
+  }
+
+  .craft__inner {
+    max-width: 860px;
+    margin: 0 auto;
+    display: flex;
+    gap: clamp(20px, 4vw, 48px);
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .craft__sello {
+    width: 86px;
+    height: 86px;
+    border: 1px solid rgba(0, 0, 0, 0.28);
+    border-radius: 50%;
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font: 500 9px/1.6 var(--sans);
+    letter-spacing: 2.4px;
+    text-transform: uppercase;
+    color: var(--gris-medio);
+  }
+
+  .craft__texto {
+    flex: 1;
+    min-width: 260px;
+  }
+
+  .craft__frase { font-size: clamp(26px, 4vw, 38px); }
+
+  .craft__texto p {
+    font-size: 14.5px;
+    font-weight: 300;
+    line-height: 1.75;
+    color: var(--texto);
+    max-width: 52ch;
+    margin: 12px 0 0;
+  }
+
+  .craft__texto b { font-weight: 500; }
+
+  .craft__mas { flex: none; }
+</style>

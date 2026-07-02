@@ -1,0 +1,201 @@
+/* ==========================================================================
+   Madeja — tokens y base (fuente de verdad: DIRECTRICES.md)
+   ========================================================================== */
+
+:root {
+  /* paleta */
+  --tinta: #26241d;
+  --tinta-suave: #2c2a22;
+  --tinta-hover: #3d3a2f;
+  --papel: #fbf9f5;
+  --pergamino: #efece6;
+  --banda: #eef0ea;
+  --acento: #6f8a6a;        /* verde salvia */
+  --jean: #5b7a99;
+  --arena: #c9bfa6;
+  --salvia-claro: #cfd6c9;
+  --crudo: #e6dfd0;
+  --texto: #4a463d;
+  --gris: #8c8576;
+  --gris-claro: #a39c8c;
+  --gris-medio: #6c665a;
+  --hairline: rgba(0, 0, 0, 0.14);
+  --hairline-suave: rgba(0, 0, 0, 0.09);
+
+  /* tipografía */
+  --serif: 'Cormorant Garamond', Georgia, serif;
+  --sans: 'Work Sans', system-ui, sans-serif;
+  --manuscrita: 'Caveat', cursive;
+
+  /* layout */
+  --pad-x: clamp(20px, 4.5vw, 64px);
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--papel);
+  font-family: var(--sans);
+  color: var(--tinta-suave);
+  -webkit-font-smoothing: antialiased;
+}
+
+p { text-wrap: pretty; }
+h1, h2, h3 { text-wrap: balance; }
+
+img { max-width: 100%; display: block; }
+
+a { color: inherit; }
+
+button { font-family: var(--sans); }
+
+:focus-visible {
+  outline: 2px solid var(--tinta);
+  outline-offset: 3px;
+}
+
+/* ==== labels premium (caps espaciadas) ==== */
+.label {
+  font: 500 10px/1 var(--sans);
+  letter-spacing: 2.8px;
+  text-transform: uppercase;
+  color: var(--gris);
+  margin: 0;
+}
+
+.label--sm {
+  font-size: 9px;
+  letter-spacing: 2.4px;
+}
+
+/* ==== botones (rectos, sin radius) ==== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font: 500 11px/1 var(--sans);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 16px 32px;
+  min-height: 44px;
+  text-decoration: none;
+  cursor: pointer;
+  border-radius: 0;
+  transition: background 0.2s, color 0.2s;
+}
+
+.btn--primary {
+  background: var(--tinta);
+  color: #fff;
+  border: none;
+  padding: 17px 32px;
+}
+
+.btn--primary:hover { background: var(--tinta-hover); }
+
+.btn--ghost {
+  background: transparent;
+  color: var(--tinta);
+  border: 1px solid var(--tinta);
+}
+
+.btn--ghost:hover {
+  background: var(--tinta);
+  color: #fff;
+}
+
+/* link subrayado editorial */
+.link-caps {
+  font: 500 10px/1 var(--sans);
+  letter-spacing: 2.6px;
+  text-transform: uppercase;
+  color: var(--tinta);
+  text-decoration: none;
+  border-bottom: 1px solid var(--tinta);
+  padding-bottom: 5px;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.link-caps:hover {
+  color: var(--acento);
+  border-bottom-color: var(--acento);
+}
+
+/* ==== separadores ==== */
+.hairline {
+  height: 1px;
+  background: var(--hairline);
+  border: none;
+  margin: 0;
+}
+
+/* ==== swatches ==== */
+.swatch {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 0, 0, 0.18);
+  display: inline-block;
+}
+
+.swatch-btn {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+  padding: 0;
+  transition: box-shadow 0.15s;
+}
+
+.swatch-btn[aria-pressed='true'],
+.swatch-btn.is-selected {
+  box-shadow: 0 0 0 2px var(--papel), 0 0 0 3.5px var(--tinta);
+}
+
+/* ==== placeholder rayado (fotos pendientes) ==== */
+.ph {
+  position: relative;
+  background: repeating-linear-gradient(45deg, #e8e3d8, #e8e3d8 9px, #f0ece2 9px, #f0ece2 18px);
+  border: 1px solid var(--hairline-suave);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ph__tag {
+  font: 10px/1.5 ui-monospace, Menlo, monospace;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--gris);
+  background: rgba(251, 249, 245, 0.75);
+  padding: 5px 11px;
+  text-align: center;
+}
+
+/* ==== frase manuscrita (Caveat — máx. 1 por vista) ==== */
+.caveat {
+  font-family: var(--manuscrita);
+  font-weight: 500;
+  color: var(--acento);
+  line-height: 1;
+}
+
+/* ==== contenedor ==== */
+.wrap { padding-inline: var(--pad-x); }
+
+/* accesibilidad */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}

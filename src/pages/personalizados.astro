@@ -1,0 +1,374 @@
+---
+import Layout from '../layouts/Layout.astro';
+import SiteNav from '../components/SiteNav.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+
+const BASES = ['Cartera Luna', 'Bolso Sol', 'Bolso Río', 'Otra idea'];
+const COLORES = [
+  { nombre: 'Verde salvia', hex: '#6f8a6a' },
+  { nombre: 'Azul jean', hex: '#5b7a99' },
+  { nombre: 'Arena', hex: '#c9bfa6' },
+  { nombre: 'Salvia claro', hex: '#cfd6c9' },
+  { nombre: 'Crudo', hex: '#e6dfd0' },
+];
+
+const PASOS = [
+  { n: '01', titulo: 'Armás tu idea', texto: 'Base, colores y lo que quieras contarme — acá abajo.' },
+  { n: '02', titulo: 'Lo charlamos', texto: 'Te confirmo precio y tiempos por WhatsApp, sin compromiso.' },
+  { n: '03', titulo: 'La tejo y viaja', texto: 'Tejida a pedido y enviada a todo el país.' },
+];
+---
+
+<Layout
+  title="Personalizados — Madeja · Una pieza pensada para vos"
+  description="Elegí la base y los colores; el resto lo charlamos por WhatsApp. Cada pedido se teje a mano, en 7–10 días."
+>
+  <div class="pagina">
+    <SiteNav />
+
+    <!-- hero -->
+    <section class="cabecera">
+      <p class="label">Pedidos personalizados</p>
+      <h1 class="cabecera__titulo">Una pieza pensada <i>para vos</i></h1>
+      <p class="cabecera__bajada">
+        Elegí la base y los colores; el resto lo charlamos por WhatsApp. Cada pedido se teje a mano, en 7–10 días.
+      </p>
+    </section>
+
+    <!-- pasos -->
+    <section class="pasos" aria-label="Cómo funciona">
+      <div class="pasos__grilla">
+        {PASOS.map((p) => (
+          <div class="paso">
+            <div class="paso__numero">{p.n}</div>
+            <div class="paso__titulo">{p.titulo}</div>
+            <p class="paso__texto">{p.texto}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- armador -->
+    <section class="armador">
+      <div class="armador__grilla">
+        <!-- form -->
+        <div class="armador__form">
+          <div>
+            <p class="label label--sm armador__label">01 · La base</p>
+            <div class="armador__bases" role="group" aria-label="Elegir la base">
+              {BASES.map((b, i) => (
+                <button type="button" class="base-chip" data-base={b} aria-pressed={i === 0 ? 'true' : 'false'}>
+                  {b}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div>
+            <p class="label label--sm armador__label">
+              02 · Los colores <span class="armador__aclaracion">— hasta tres</span>
+            </p>
+            <div class="armador__colores" role="group" aria-label="Elegir hasta tres colores">
+              {COLORES.map((c, i) => (
+                <button
+                  type="button"
+                  class="swatch-btn swatch-btn--lg"
+                  style={`background:${c.hex}`}
+                  title={c.nombre}
+                  aria-label={c.nombre}
+                  aria-pressed={i === 0 ? 'true' : 'false'}
+                  data-color={c.nombre}
+                ></button>
+              ))}
+              <span class="armador__colores-nombre" data-colores-nombre>{COLORES[0].nombre}</span>
+            </div>
+          </div>
+
+          <div>
+            <p class="label label--sm armador__label">
+              03 · Contame tu idea <span class="armador__aclaracion">— opcional</span>
+            </p>
+            <textarea
+              data-nota
+              placeholder="Medidas, para qué la querés usar, alguna referencia…"
+              aria-label="Contame tu idea"
+            ></textarea>
+          </div>
+        </div>
+
+        <!-- preview del mensaje -->
+        <div class="mensaje">
+          <div class="caveat mensaje__frase">así arranca cada pieza…</div>
+          <div class="mensaje__card">
+            <p class="label label--sm">Tu mensaje</p>
+            <div class="mensaje__texto" data-mensaje></div>
+          </div>
+          <a href="#" target="_blank" rel="noopener" class="btn btn--primary mensaje__cta" data-wa>
+            Abrir WhatsApp con este mensaje
+          </a>
+          <p class="mensaje__nota">Se abre tu WhatsApp con el mensaje listo — lo podés editar antes de enviar.</p>
+        </div>
+      </div>
+    </section>
+
+    <SiteFooter />
+  </div>
+</Layout>
+
+<style>
+  .pagina {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .cabecera {
+    text-align: center;
+    padding: clamp(30px, 7vh, 72px) 24px clamp(28px, 5vh, 52px);
+  }
+
+  .cabecera .label { margin-bottom: 18px; }
+
+  .cabecera__titulo {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: clamp(32px, 4.5vw, 54px);
+    line-height: 1.08;
+    color: var(--tinta);
+    margin: 0;
+  }
+
+  .cabecera__bajada {
+    font-size: 15px;
+    font-weight: 300;
+    line-height: 1.75;
+    color: var(--texto);
+    max-width: 46ch;
+    margin: 20px auto 0;
+  }
+
+  /* ===== pasos ===== */
+  .pasos {
+    max-width: 960px;
+    margin: 0 auto;
+    width: 100%;
+    padding: 0 var(--pad-x);
+  }
+
+  .pasos__grilla {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: clamp(18px, 3vw, 36px);
+  }
+
+  .paso {
+    border-top: 1px solid rgba(0, 0, 0, 0.2);
+    padding-top: 14px;
+  }
+
+  .paso__numero {
+    font: 600 20px var(--serif);
+    font-style: italic;
+    color: var(--gris-claro);
+  }
+
+  .paso__titulo {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--tinta);
+    margin-top: 6px;
+  }
+
+  .paso__texto {
+    font-size: 12.5px;
+    font-weight: 300;
+    line-height: 1.65;
+    color: var(--gris-medio);
+    margin: 6px 0 0;
+  }
+
+  /* ===== armador ===== */
+  .armador {
+    max-width: 960px;
+    margin: 0 auto;
+    width: 100%;
+    padding: clamp(30px, 6vh, 60px) var(--pad-x) clamp(38px, 8vh, 84px);
+    flex: 1;
+  }
+
+  .armador__grilla {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: clamp(28px, 5vw, 64px);
+    align-items: start;
+  }
+
+  .armador__form {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+  }
+
+  .armador__label {
+    letter-spacing: 2.6px;
+    margin-bottom: 12px;
+  }
+
+  .armador__aclaracion {
+    letter-spacing: 1px;
+    text-transform: none;
+    color: var(--gris-claro);
+  }
+
+  .armador__bases {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .base-chip {
+    font: 500 10px/1 var(--sans);
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+    padding: 13px 18px;
+    min-height: 44px;
+    border: 1px solid var(--tinta);
+    background: transparent;
+    color: var(--tinta);
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+  }
+
+  .base-chip[aria-pressed='true'] {
+    background: var(--tinta);
+    color: #fff;
+  }
+
+  .armador__colores {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .swatch-btn--lg {
+    width: 26px;
+    height: 26px;
+  }
+
+  .armador__colores-nombre {
+    font: 500 15px var(--serif);
+    font-style: italic;
+    color: var(--gris-medio);
+  }
+
+  textarea {
+    width: 100%;
+    min-height: 96px;
+    resize: vertical;
+    border: 1px solid rgba(0, 0, 0, 0.25);
+    border-radius: 0;
+    background: var(--papel);
+    padding: 14px;
+    font: 300 13.5px/1.7 var(--sans);
+    color: var(--tinta-suave);
+    outline: none;
+  }
+
+  textarea::placeholder { color: var(--gris-claro); }
+
+  textarea:focus { border-color: var(--tinta); }
+
+  /* ===== mensaje ===== */
+  .mensaje__frase {
+    font-size: 26px;
+    transform: rotate(-1.5deg);
+    display: inline-block;
+  }
+
+  .mensaje__card {
+    border: 1px solid rgba(0, 0, 0, 0.18);
+    background: #f6f2ea;
+    padding: 24px 26px;
+    margin-top: 12px;
+  }
+
+  .mensaje__card .label { margin-bottom: 14px; }
+
+  .mensaje__texto {
+    font-size: 13.5px;
+    font-weight: 300;
+    line-height: 1.85;
+    color: var(--tinta-suave);
+    white-space: pre-line;
+  }
+
+  .mensaje__cta {
+    width: 100%;
+    margin-top: 16px;
+  }
+
+  .mensaje__nota {
+    font-size: 11.5px;
+    color: var(--gris-claro);
+    line-height: 1.7;
+    margin: 14px 0 0;
+    text-align: center;
+  }
+</style>
+
+<script>
+  import { waLink } from '../lib/site';
+
+  const bases = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-base]'));
+  const swatches = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-color]'));
+  const nota = document.querySelector<HTMLTextAreaElement>('[data-nota]')!;
+  const $coloresNombre = document.querySelector<HTMLElement>('[data-colores-nombre]')!;
+  const $mensaje = document.querySelector<HTMLElement>('[data-mensaje]')!;
+  const $wa = document.querySelector<HTMLAnchorElement>('[data-wa]')!;
+
+  let base = bases[0]?.dataset.base ?? '';
+  let colores: string[] = [swatches[0]?.dataset.color ?? ''];
+
+  function actualizar() {
+    const baseTxt = base === 'Otra idea' ? 'una idea nueva (te cuento abajo)' : base;
+    const lineas = [
+      '¡Hola, Andrea! Quiero una pieza personalizada 🧶',
+      `· Base: ${baseTxt}`,
+      `· Colores: ${colores.join(' + ')}`,
+    ];
+    if (nota.value.trim()) lineas.push(`· Mi idea: ${nota.value.trim()}`);
+    lineas.push('¿Cómo seguimos?');
+    const mensaje = lineas.join('\n');
+
+    $coloresNombre.textContent = colores.join(' + ');
+    $mensaje.textContent = mensaje;
+    $wa.href = waLink(mensaje);
+  }
+
+  bases.forEach((b) => {
+    b.addEventListener('click', () => {
+      base = b.dataset.base ?? base;
+      bases.forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
+      actualizar();
+    });
+  });
+
+  swatches.forEach((sw) => {
+    sw.addEventListener('click', () => {
+      const nombre = sw.dataset.color!;
+      if (colores.includes(nombre)) {
+        // siempre queda al menos un color elegido
+        if (colores.length > 1) colores = colores.filter((c) => c !== nombre);
+      } else if (colores.length < 3) {
+        colores = [...colores, nombre];
+      }
+      swatches.forEach((o) => o.setAttribute('aria-pressed', String(colores.includes(o.dataset.color!))));
+      actualizar();
+    });
+  });
+
+  nota.addEventListener('input', actualizar);
+
+  actualizar();
+</script>

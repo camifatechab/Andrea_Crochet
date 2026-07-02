@@ -1,0 +1,329 @@
+---
+import Layout from '../layouts/Layout.astro';
+import SiteNav from '../components/SiteNav.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+---
+
+<Layout
+  title="Tu bolsa — Madeja"
+  description="Tu pedido de piezas de crochet tejidas a mano. Se finaliza por WhatsApp: ahí coordinamos color, pago y envío."
+>
+  <div class="pagina">
+    <SiteNav active="bolsa" />
+
+    <section class="bolsa">
+      <h1 class="bolsa__titulo">Tu bolsa</h1>
+      <p class="bolsa__resumen" data-resumen aria-live="polite"></p>
+
+      <div data-con-items hidden>
+        <div class="bolsa__items" data-items></div>
+
+        <div class="bolsa__subtotal">
+          <span class="label label--sm">Subtotal</span>
+          <span class="bolsa__subtotal-monto" data-subtotal>Gs •••.•••</span>
+        </div>
+        <p class="bolsa__nota-envio">El envío se cotiza al confirmar · Efectivo o transferencia</p>
+
+        <div class="bolsa__acciones">
+          <a href="#" target="_blank" rel="noopener" class="btn btn--primary" data-wa-finalizar>
+            Finalizar pedido por WhatsApp
+          </a>
+          <a href="/coleccion" class="bolsa__seguir">Seguir mirando la colección</a>
+        </div>
+        <p class="bolsa__nota-final">
+          Al finalizar, se abre un chat de WhatsApp con tu pedido armado.<br />
+          Ahí coordinamos color, pago y envío — sin vueltas.
+        </p>
+      </div>
+
+      <div class="bolsa__vacia" data-vacia hidden>
+        <div class="caveat bolsa__vacia-frase">tu bolsa está vacía</div>
+        <p>Las piezas que agregues van a aparecer acá.</p>
+        <a href="/coleccion" class="btn btn--primary">Ver colección</a>
+      </div>
+    </section>
+
+    <SiteFooter />
+  </div>
+</Layout>
+
+<style>
+  .pagina {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .bolsa {
+    max-width: 760px;
+    margin: 0 auto;
+    width: 100%;
+    padding: clamp(30px, 7vh, 68px) var(--pad-x) clamp(38px, 8vh, 84px);
+    flex: 1;
+  }
+
+  .bolsa__titulo {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: clamp(32px, 4.5vw, 50px);
+    line-height: 1.05;
+    color: var(--tinta);
+    margin: 0;
+    text-align: center;
+  }
+
+  .bolsa__resumen {
+    font-size: 13.5px;
+    font-weight: 300;
+    line-height: 1.7;
+    color: var(--gris);
+    text-align: center;
+    margin: 12px 0 0;
+  }
+
+  .bolsa__items { margin-top: clamp(26px, 5vh, 44px); }
+
+  /* ítem (lo genera el script) */
+  .bolsa__items :global(.item) {
+    display: flex;
+    gap: 18px;
+    align-items: center;
+    border-top: 1px solid var(--hairline);
+    padding: 20px 0;
+  }
+
+  .bolsa__items :global(.item__foto) {
+    width: 86px;
+    height: 86px;
+    flex: none;
+    background: repeating-linear-gradient(45deg, #e8e3d8, #e8e3d8 7px, #f0ece2 7px, #f0ece2 14px);
+    border: 1px solid var(--hairline-suave);
+  }
+
+  .bolsa__items :global(.item__info) {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .bolsa__items :global(.item__nombre) {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--tinta);
+  }
+
+  .bolsa__items :global(.item__variante) {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 6px;
+    font-size: 11.5px;
+    color: var(--gris-medio);
+  }
+
+  .bolsa__items :global(.item__plazo) {
+    font: 500 9px/1 var(--sans);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gris-claro);
+    margin-top: 8px;
+  }
+
+  .bolsa__items :global(.item__stepper) {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: none;
+  }
+
+  .bolsa__items :global(.item__btn) {
+    width: 44px;
+    height: 44px;
+    background: transparent;
+    border: 1px solid rgba(0, 0, 0, 0.25);
+    color: var(--tinta);
+    font-size: 14px;
+    cursor: pointer;
+    line-height: 1;
+  }
+
+  .bolsa__items :global(.item__cant) {
+    font-size: 13px;
+    min-width: 16px;
+    text-align: center;
+  }
+
+  .bolsa__items :global(.item__precio) {
+    font: 500 15px var(--serif);
+    font-style: italic;
+    color: var(--tinta);
+    flex: none;
+    width: 84px;
+    text-align: right;
+  }
+
+  @media (max-width: 560px) {
+    .bolsa__items :global(.item) { flex-wrap: wrap; }
+    .bolsa__items :global(.item__foto) { width: 68px; height: 68px; }
+    .bolsa__items :global(.item__precio) { width: auto; }
+  }
+
+  .bolsa__subtotal {
+    border-top: 1px solid var(--hairline);
+    padding-top: 22px;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+
+  .bolsa__subtotal-monto {
+    font: 500 22px var(--serif);
+    font-style: italic;
+    color: var(--tinta);
+  }
+
+  .bolsa__nota-envio {
+    font-size: 12px;
+    color: var(--gris);
+    line-height: 1.7;
+    margin: 10px 0 0;
+    text-align: right;
+  }
+
+  .bolsa__acciones {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 30px;
+  }
+
+  .bolsa__acciones .btn { width: 100%; }
+
+  .bolsa__seguir {
+    text-align: center;
+    font: 500 9px/1 var(--sans);
+    letter-spacing: 2.4px;
+    text-transform: uppercase;
+    color: var(--gris);
+    text-decoration: none;
+    padding: 8px;
+    transition: color 0.2s;
+  }
+
+  .bolsa__seguir:hover { color: var(--tinta); }
+
+  .bolsa__nota-final {
+    font-size: 11.5px;
+    color: var(--gris-claro);
+    line-height: 1.7;
+    margin: 22px 0 0;
+    text-align: center;
+  }
+
+  .bolsa__vacia {
+    text-align: center;
+    padding: 70px 20px 40px;
+  }
+
+  .bolsa__vacia-frase { font-size: 32px; }
+
+  .bolsa__vacia p {
+    font-size: 13.5px;
+    color: var(--gris);
+    margin: 12px 0 28px;
+  }
+</style>
+
+<script>
+  import productsData from '../data/products.json';
+  import { formatPrecio, waLink, type Producto } from '../lib/site';
+
+  const productos = productsData as Producto[];
+  const KEY = 'madeja.bolsa.v1';
+
+  interface ItemBolsa {
+    slug: string;
+    color: string;
+    cant: number;
+  }
+
+  const $items = document.querySelector<HTMLElement>('[data-items]')!;
+  const $conItems = document.querySelector<HTMLElement>('[data-con-items]')!;
+  const $vacia = document.querySelector<HTMLElement>('[data-vacia]')!;
+  const $resumen = document.querySelector<HTMLElement>('[data-resumen]')!;
+  const $subtotal = document.querySelector<HTMLElement>('[data-subtotal]')!;
+  const $wa = document.querySelector<HTMLAnchorElement>('[data-wa-finalizar]')!;
+
+  function leer(): ItemBolsa[] {
+    try {
+      const items = JSON.parse(localStorage.getItem(KEY) ?? '[]');
+      return Array.isArray(items) ? items.filter((it) => productos.some((p) => p.slug === it.slug)) : [];
+    } catch {
+      return [];
+    }
+  }
+
+  function guardar(items: ItemBolsa[]) {
+    localStorage.setItem(KEY, JSON.stringify(items));
+  }
+
+  function cambiar(items: ItemBolsa[], i: number, d: number) {
+    items[i].cant += d;
+    const limpios = items.filter((it) => it.cant > 0);
+    guardar(limpios);
+    render(limpios);
+  }
+
+  function render(items: ItemBolsa[]) {
+    const n = items.reduce((a, it) => a + it.cant, 0);
+    $conItems.hidden = n === 0;
+    $vacia.hidden = n > 0;
+    $resumen.textContent =
+      n === 0 ? 'Sin piezas por ahora' : `${n} ${n === 1 ? 'pieza' : 'piezas'} · tejidas a pedido para vos`;
+    if (n === 0) return;
+
+    $items.textContent = '';
+    let subtotal: number | null = 0;
+
+    items.forEach((it, i) => {
+      const p = productos.find((prod) => prod.slug === it.slug)!;
+      const variante = p.variantes.find((v) => v.color === it.color) ?? p.variantes[0];
+      if (p.precio_gs == null) subtotal = null;
+      else if (subtotal != null) subtotal += p.precio_gs * it.cant;
+
+      const fila = document.createElement('div');
+      fila.className = 'item';
+      fila.innerHTML = `
+        <div class="item__foto" role="img" aria-label="Foto pendiente: ${p.nombre}"></div>
+        <div class="item__info">
+          <div class="item__nombre"></div>
+          <div class="item__variante"><i class="swatch"></i><span></span></div>
+          <div class="item__plazo">Tejido a pedido · 7–10 días</div>
+        </div>
+        <div class="item__stepper">
+          <button type="button" class="item__btn" data-menos aria-label="Quitar una unidad">−</button>
+          <span class="item__cant"></span>
+          <button type="button" class="item__btn" data-mas aria-label="Agregar una unidad">+</button>
+        </div>
+        <div class="item__precio"></div>
+      `;
+      fila.querySelector('.item__nombre')!.textContent = p.nombre;
+      (fila.querySelector('.item__variante .swatch') as HTMLElement).style.background = variante.hex;
+      fila.querySelector('.item__variante span')!.textContent = variante.color;
+      fila.querySelector('.item__cant')!.textContent = String(it.cant);
+      fila.querySelector('.item__precio')!.textContent = formatPrecio(p.precio_gs);
+      fila.querySelector('[data-menos]')!.addEventListener('click', () => cambiar([...items], i, -1));
+      fila.querySelector('[data-mas]')!.addEventListener('click', () => cambiar([...items], i, 1));
+      $items.appendChild(fila);
+    });
+
+    $subtotal.textContent = formatPrecio(subtotal);
+
+    const lineas = items.map((it) => {
+      const p = productos.find((prod) => prod.slug === it.slug)!;
+      return `· ${it.cant}× ${p.nombre} — ${it.color}`;
+    });
+    $wa.href = waLink(`¡Hola, Andrea! Quiero hacer este pedido 🧶\n${lineas.join('\n')}\n¿Coordinamos pago y envío?`);
+  }
+
+  render(leer());
+</script>

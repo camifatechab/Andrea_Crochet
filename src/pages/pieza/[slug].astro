@@ -1,0 +1,384 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import SiteNav from '../../components/SiteNav.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+import productsData from '../../data/products.json';
+import { formatPrecio, waProducto, WHATSAPP_NUMBER, type Producto } from '../../lib/site';
+
+export function getStaticPaths() {
+  return (productsData as Producto[]).map((producto) => ({
+    params: { slug: producto.slug },
+    props: { producto },
+  }));
+}
+
+interface Props {
+  producto: Producto;
+}
+
+const { producto } = Astro.props;
+const familiaLabel = producto.familia === 'cartera' ? 'Carteras' : 'Bolsos';
+const VISTAS = [
+  { tag: 'frente', desc: 'frente · textura visible' },
+  { tag: 'punto', desc: 'detalle del punto' },
+  { tag: 'forro', desc: 'interior · forro' },
+  { tag: 'en uso', desc: 'en uso · modelo' },
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Product',
+  name: producto.nombre,
+  description: producto.descripcion,
+  material: producto.material,
+  brand: { '@type': 'Brand', name: 'Madeja' },
+  ...(producto.precio_gs != null && {
+    offers: {
+      '@type': 'Offer',
+      priceCurrency: 'PYG',
+      price: producto.precio_gs,
+      availability: 'https://schema.org/MadeToOrder',
+    },
+  }),
+};
+---
+
+<Layout
+  title={`${producto.nombre} — Madeja · Crochet tejido a mano`}
+  description={producto.descripcion}
+  jsonLd={jsonLd}
+>
+  <div class="pagina">
+    <SiteNav active="coleccion" />
+
+    <!-- migas -->
+    <div class="migas wrap">
+      <a href="/coleccion">Colección</a>
+      &nbsp;·&nbsp; <a href={`/coleccion?familia=${producto.familia}`}>{familiaLabel}</a>
+      &nbsp;·&nbsp; <span class="migas__actual" aria-current="page">{producto.nombre}</span>
+    </div>
+
+    <section
+      class="ficha wrap"
+      data-producto={producto.slug}
+      data-nombre={producto.nombre}
+      data-precio={producto.precio_gs}
+    >
+      <!-- galería -->
+      <div class="galeria">
+        <div class="ph galeria__principal" role="img" aria-label={`Foto pendiente: ${producto.nombre} de crochet, ${VISTAS[0].desc}`}>
+          <span class="ph__tag" data-vista-actual>foto · {VISTAS[0].desc}</span>
+        </div>
+        <div class="galeria__thumbs" role="group" aria-label="Vistas de la pieza">
+          {VISTAS.map((v, i) => (
+            <button
+              type="button"
+              class:list={['galeria__thumb', 'ph', { 'is-active': i === 0 }]}
+              data-vista={v.desc}
+              aria-pressed={i === 0 ? 'true' : 'false'}
+            >
+              {v.tag}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <!-- detalle -->
+      <div class="detalle">
+        <p class="label">Hecho con tiempo · pieza tejida a pedido</p>
+        <h1 class="detalle__nombre">{producto.nombre}</h1>
+        <div class="detalle__precio">{formatPrecio(producto.precio_gs)}</div>
+
+        <div class="hairline detalle__sep"></div>
+
+        <div class="detalle__color" role="group" aria-label="Elegir color">
+          <span class="label label--sm">Color</span>
+          <div class="detalle__swatches">
+            {producto.variantes.map((v, i) => (
+              <button
+                type="button"
+                class="swatch-btn"
+                style={`background:${v.hex}`}
+                title={v.color}
+                aria-label={v.color}
+                aria-pressed={i === 0 ? 'true' : 'false'}
+                data-variante={v.color}
+              ></button>
+            ))}
+          </div>
+          <span class="detalle__color-nombre" data-color-nombre>{producto.variantes[0].color}</span>
+        </div>
+
+        <p class="detalle__descripcion" set:html={producto.descripcion.replace('Arte con Propósito', '<b>Arte con Propósito</b>')} />
+        <p class="detalle__medidas">Medidas: {producto.medidas}</p>
+
+        <div class="detalle__ctas" data-cta-bar>
+          <button type="button" class="btn btn--primary detalle__agregar" data-agregar>Agregar a la bolsa</button>
+          <a
+            href={waProducto(producto.nombre, producto.variantes[0].color)}
+            target="_blank"
+            rel="noopener"
+            class="btn btn--ghost"
+            data-wa
+          >WhatsApp</a>
+        </div>
+
+        <p class="detalle__personalizado label label--sm">
+          ¿Lo querés en otro color? <a href="/personalizados">Pedilo personalizado</a>
+        </p>
+
+        <div class="hairline detalle__sep detalle__sep--abajo"></div>
+        <div class="detalle__condiciones">
+          <span>Envíos a todo el país</span><span>Efectivo o transferencia</span><span>Tejido a pedido: 7–10 días</span>
+        </div>
+      </div>
+    </section>
+
+    <SiteFooter />
+  </div>
+</Layout>
+
+<style>
+  .pagina {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .migas {
+    padding-top: 22px;
+    font: 500 9px/1 var(--sans);
+    letter-spacing: 2.4px;
+    text-transform: uppercase;
+    color: var(--gris-claro);
+  }
+
+  .migas a {
+    color: inherit;
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .migas a:hover { color: var(--tinta); }
+
+  .migas__actual { color: var(--tinta); }
+
+  .ficha {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: clamp(28px, 4.5vw, 72px);
+    padding-block: clamp(26px, 4.5vh, 44px) clamp(38px, 8vh, 84px);
+    max-width: 1180px;
+    margin: 0 auto;
+    width: 100%;
+    flex: 1;
+  }
+
+  /* ===== galería ===== */
+  .galeria__principal { aspect-ratio: 1; }
+
+  .galeria__thumbs {
+    display: flex;
+    gap: 10px;
+    margin-top: 12px;
+  }
+
+  .galeria__thumb {
+    width: 72px;
+    height: 72px;
+    cursor: pointer;
+    font: 8px/1.3 ui-monospace, Menlo, monospace;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    color: var(--gris);
+    border: 1px solid rgba(0, 0, 0, 0.12);
+    transition: border-color 0.15s;
+  }
+
+  .galeria__thumb.is-active,
+  .galeria__thumb[aria-pressed='true'] { border: 1px solid var(--tinta); }
+
+  /* ===== detalle ===== */
+  .detalle {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .detalle .label { margin-bottom: 14px; }
+
+  .detalle__nombre {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: clamp(32px, 4.5vw, 54px);
+    line-height: 1.05;
+    color: var(--tinta);
+    margin: 0;
+  }
+
+  .detalle__precio {
+    font: 500 22px var(--serif);
+    font-style: italic;
+    color: var(--tinta);
+    margin-top: 12px;
+  }
+
+  .detalle__sep { margin: 26px 0 22px; }
+  .detalle__sep--abajo { margin: 26px 0 18px; }
+
+  .detalle__color {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+
+  .detalle__swatches {
+    display: flex;
+    gap: 9px;
+    align-items: center;
+  }
+
+  .detalle__color-nombre {
+    font: 500 15px var(--serif);
+    font-style: italic;
+    color: var(--gris-medio);
+  }
+
+  .detalle__descripcion {
+    font-size: 14px;
+    font-weight: 300;
+    line-height: 1.75;
+    color: var(--texto);
+    max-width: 46ch;
+    margin: 22px 0 0;
+  }
+
+  .detalle__descripcion :global(b) { font-weight: 500; }
+
+  .detalle__medidas {
+    font-size: 12px;
+    color: var(--gris-medio);
+    margin: 10px 0 0;
+  }
+
+  .detalle__ctas {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 30px;
+  }
+
+  .detalle__agregar {
+    flex: 1;
+    min-width: 200px;
+  }
+
+  .detalle__personalizado {
+    line-height: 1.8;
+    letter-spacing: 2px;
+    color: var(--gris-claro);
+    margin-top: 18px;
+  }
+
+  .detalle__personalizado a {
+    color: inherit;
+    text-decoration: underline;
+  }
+
+  .detalle__personalizado a:hover { color: var(--tinta); }
+
+  .detalle__condiciones {
+    display: flex;
+    gap: 28px;
+    flex-wrap: wrap;
+    font-size: 11.5px;
+    color: var(--gris-medio);
+    line-height: 1.7;
+  }
+
+  /* ===== móvil: CTA fijo abajo ===== */
+  @media (max-width: 767px) {
+    .detalle__ctas {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 10;
+      margin: 0;
+      background: rgba(251, 249, 245, 0.97);
+      border-top: 1px solid var(--hairline);
+      padding: 12px 18px calc(12px + env(safe-area-inset-bottom));
+      gap: 10px;
+      flex-wrap: nowrap;
+    }
+
+    .detalle__agregar { min-width: 0; }
+
+    .detalle__ctas .btn {
+      font-size: 10.5px;
+      letter-spacing: 1.8px;
+      padding: 17px 14px;
+      white-space: nowrap;
+    }
+
+    .pagina { padding-bottom: 76px; }
+
+    .detalle__condiciones {
+      flex-direction: column;
+      gap: 7px;
+    }
+  }
+</style>
+
+<script>
+  import { waProducto } from '../../lib/site';
+
+  const ficha = document.querySelector<HTMLElement>('[data-producto]')!;
+  const slug = ficha.dataset.producto!;
+  const nombre = ficha.dataset.nombre!;
+  const vistaActual = document.querySelector<HTMLElement>('[data-vista-actual]')!;
+  const thumbs = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-vista]'));
+  const swatches = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-variante]'));
+  const colorNombre = document.querySelector<HTMLElement>('[data-color-nombre]')!;
+  const btnAgregar = document.querySelector<HTMLButtonElement>('[data-agregar]')!;
+  const linkWa = document.querySelector<HTMLAnchorElement>('[data-wa]')!;
+
+  let color = swatches[0]?.dataset.variante ?? '';
+
+  // galería: cambiar vista
+  thumbs.forEach((t) => {
+    t.addEventListener('click', () => {
+      thumbs.forEach((o) => {
+        o.setAttribute('aria-pressed', String(o === t));
+        o.classList.toggle('is-active', o === t);
+      });
+      vistaActual.textContent = 'foto · ' + t.dataset.vista;
+    });
+  });
+
+  // variante: cambia nombre de color, link de WhatsApp y resetea el feedback del CTA
+  swatches.forEach((sw) => {
+    sw.addEventListener('click', () => {
+      color = sw.dataset.variante ?? color;
+      swatches.forEach((o) => o.setAttribute('aria-pressed', String(o === sw)));
+      colorNombre.textContent = color;
+      linkWa.href = waProducto(nombre, color);
+      btnAgregar.textContent = 'Agregar a la bolsa';
+    });
+  });
+
+  // agregar a la bolsa (localStorage) con feedback en el propio botón
+  const KEY = 'madeja.bolsa.v1';
+  btnAgregar.addEventListener('click', () => {
+    let items: Array<{ slug: string; color: string; cant: number }> = [];
+    try {
+      items = JSON.parse(localStorage.getItem(KEY) ?? '[]');
+    } catch {}
+    const existente = items.find((it) => it.slug === slug && it.color === color);
+    if (existente) existente.cant += 1;
+    else items.push({ slug, color, cant: 1 });
+    localStorage.setItem(KEY, JSON.stringify(items));
+    btnAgregar.textContent = 'Agregado a la bolsa ✓';
+  });
+</script>
