@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://madeja.com.py/sitemap-index.xml
+Sitemap: https://madeja.onrender.com/sitemap-index.xml
