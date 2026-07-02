@@ -1,0 +1,9 @@
+# Blueprint de Render: sitio estático de Madeja
+# En Render: New + → Blueprint → elegir este repo, y toma esta config sola.
+services:
+  - type: web
+    name: madeja
+    runtime: static
+    buildCommand: npm run build
+    staticPublishPath: dist
+    autoDeploy: true
